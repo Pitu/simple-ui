@@ -1,0 +1,94 @@
+@import "@fontsource/manrope/latin-500.css";
+@import "@fontsource/manrope/latin-600.css";
+@import "@fontsource/manrope/latin-700.css";
+@import "@fontsource/cormorant-garamond/latin-400.css";
+.owner-app,
+.owner-app * {
+  box-sizing: border-box;
+}
+.owner-app :where(h1, h2, h3, p, dl, dd, fieldset) {
+  margin: 0;
+}
+.owner-app :where(button, input, select) {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  min-width: 0;
+}
+.owner-app :where(button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.owner-app button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+.owner-app .brand {
+  display: flex;
+  align-items: center;
+}
+.owner-app .brand > span {
+  font:
+    34px "Cormorant Garamond",
+    serif;
+  letter-spacing: -0.8px;
+  margin-top: -5px;
+}
+.brand-dot {
+  color: #cbb17d;
+}
+.owner-app dialog {
+  margin: auto;
+  border: 0;
+  border-radius: 15px;
+  width: min(420px, 94vw);
+}
+.owner-app dialog::backdrop {
+  background: #0009;
+}
+.owner-app .field {
+  min-width: 0;
+}
+.owner-app .field input[aria-invalid="true"] {
+  border-color: var(--coral);
+}
+.owner-app .field input::placeholder {
+  color: var(--subtle);
+}
+.owner-app .owner-actions {
+  display: flex;
+  align-items: center;
+}
+.owner-app .owner-switch {
+  min-inline-size: 0;
+}
+.owner-app :where(a, button, input, select) {
+  scroll-margin: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .owner-app * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.owner-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.owner-app .owner-login {
+  min-height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .owner-app button:enabled:active:not([aria-disabled="true"]) {
+    translate: 0 1px;
+  }
+}

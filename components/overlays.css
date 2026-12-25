@@ -1,0 +1,116 @@
+html:has(.password-dialog:modal) {
+  overflow: hidden;
+}
+.owner-app .password-dialog {
+  max-height: 85dvh;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.password-dialog .owner-section-title {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+.password-dialog h2 {
+  min-height: 40px;
+}
+.alert-message {
+  margin-top: 12px;
+  color: #d5d5dd;
+}
+.password-dialog .owner-actions {
+  justify-content: flex-end;
+}
+@media (max-width: 640px) {
+  body:has(.owner-app) .password-dialog {
+    inset: auto 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 66.6667dvh;
+    border-radius: 20px 20px 0 0;
+    padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+  .password-dialog .owner-actions button {
+    flex: 1;
+    min-height: 44px;
+  }
+}
+@keyframes owner-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.985);
+  }
+}
+@keyframes owner-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.965);
+  }
+}
+@keyframes owner-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes owner-dim {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.owner-menu, .owner-definitions):popover-open {
+    animation: owner-drop-in 150ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  .password-dialog[open] {
+    animation: owner-dialog-in 200ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  .password-dialog[open]::backdrop {
+    animation: owner-dim 180ms ease-out;
+  }
+  @media (max-width: 640px) {
+    .password-dialog[open] {
+      animation: owner-sheet-in 250ms cubic-bezier(0.2, 0.8, 0.25, 1);
+    }
+  }
+  .owner-select svg {
+    transition: transform 150ms ease;
+  }
+  .owner-select select:open + svg {
+    transform: translateY(-50%) rotate(180deg);
+  }
+}
+@supports (appearance: base-select) {
+  .owner-app .owner-select select,
+  .owner-select select::picker(select) {
+    appearance: base-select;
+  }
+  .owner-app .owner-select select {
+    align-items: center;
+    justify-content: space-between;
+  }
+  .owner-select select::picker-icon {
+    display: none;
+  }
+  .owner-select select::picker(select) {
+    padding: 5px;
+    margin-block: 5px;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    background: #303034;
+    color: var(--strong);
+    box-shadow: 0 8px 24px #0005;
+  }
+  .owner-select option {
+    padding: 9px 12px;
+    border-radius: 6px;
+    font: inherit;
+  }
+  .owner-select option:is(:checked, :focus-visible, :hover) {
+    background: #47474e;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .owner-select select:open::picker(select) {
+      animation: owner-drop-in 150ms cubic-bezier(0.2, 0.8, 0.25, 1);
+    }
+  }
+}

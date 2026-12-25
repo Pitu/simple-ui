@@ -1,0 +1,63 @@
+.owner-content.keeper-access {
+  width: min(100%, 840px);
+  box-sizing: border-box;
+  padding: 32px 20px 80px;
+  margin: auto;
+  line-height: 1.5;
+}
+.keeper-access :is(header, .keeper-row) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.keeper-access section {
+  margin-top: 32px;
+  border-top: 1px solid var(--edge);
+  padding-top: 18px;
+}
+.keeper-access > header {
+  margin-bottom: 24px;
+}
+.keeper-access h1 {
+  margin-bottom: 10px;
+}
+.keeper-access section > p {
+  margin: 10px 0;
+}
+.keeper-access .keeper-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.keeper-access section :is(input, select) {
+  max-width: 100%;
+  padding: 10px;
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--subtle);
+  border-radius: 6px;
+}
+.keeper-access .keeper-link input {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.keeper-access .keeper-link {
+  padding: 16px;
+  background: var(--lifted);
+  border-radius: 8px;
+}
+
+.keeper-access .keeper-link p {
+  margin: 0 0 12px;
+}
+.keeper-access > header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.keeper-access h2 {
+  margin: 0;
+  font-size: 19px;
+}
